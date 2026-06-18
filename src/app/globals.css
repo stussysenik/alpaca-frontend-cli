@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/*
+  Tufte-oriented design tokens.
+  Principles applied:
+   - Maximize data-ink: hairline borders, no chartjunk, no heavy fills.
+   - Color carries meaning only: green/red are reserved strictly for P&L direction.
+     Everything structural is neutral grey. Interactive affordance is one cool accent.
+   - Tabular, monospaced numerals so columns of figures align to the digit.
+*/
+@theme {
+  --color-bg: #0a0a0b;        /* app background — near-black, low luminance */
+  --color-panel: #121214;     /* raised surface */
+  --color-panel-2: #17171a;   /* nested surface / table header */
+  --color-ink: #e8e8ea;       /* primary text */
+  --color-muted: #8c8c94;     /* secondary text / labels */
+  --color-dim: #56565e;       /* tertiary / axis / disabled */
+  --color-hair: #232327;      /* hairline borders */
+  --color-hair-strong: #303036;
+
+  --color-pos: #4cae7a;       /* gains — muted green, not neon */
+  --color-neg: #d96a6a;       /* losses — muted red */
+  --color-accent: #6ea8d8;    /* the single interactive color */
+  --color-buy: #4cae7a;
+  --color-sell: #d96a6a;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Every figure aligns to the digit. */
+.tnum {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Section labels: small, uppercase, low-ink. Tufte's quiet annotation. */
+.label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-hair-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
