@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dataFeed, getAlpaca, mapBar } from "@/lib/alpaca";
+import { demoBars, isDemoMode } from "@/lib/mock";
 import type { Bar } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -25,6 +26,8 @@ export async function GET(req: NextRequest) {
   if (!spec) {
     return NextResponse.json({ error: `Unsupported timeframe: ${tfKey}` }, { status: 400 });
   }
+
+  if (isDemoMode) return NextResponse.json({ bars: demoBars(symbol, tfKey) });
 
   try {
     const alpaca = getAlpaca();

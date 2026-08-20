@@ -26,7 +26,7 @@ export function OrderTicket({
 }: {
   symbol: string | null;
   lastPrice?: number;
-  env: "paper" | "live";
+  env: "paper" | "live" | "demo";
   onPlaced: () => void;
 }) {
   const [sym, setSym] = useState(symbol ?? "");

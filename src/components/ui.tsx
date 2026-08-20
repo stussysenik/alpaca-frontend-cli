@@ -66,13 +66,23 @@ export function Dot({ tone }: { tone: "live" | "stale" | "down" }) {
   );
 }
 
-/** Env badge — paper is calm, live is loud on purpose. */
-export function EnvBadge({ env }: { env: "paper" | "live" }) {
-  return env === "live" ? (
-    <span className="rounded border border-neg/50 bg-neg/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-widest text-neg">
-      LIVE · REAL MONEY
-    </span>
-  ) : (
+/** Env badge — paper is calm, live is loud on purpose, demo is purple. */
+export function EnvBadge({ env }: { env: "paper" | "live" | "demo" }) {
+  if (env === "live") {
+    return (
+      <span className="rounded border border-neg/50 bg-neg/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-widest text-neg">
+        LIVE · REAL MONEY
+      </span>
+    );
+  }
+  if (env === "demo") {
+    return (
+      <span className="rounded border border-accent/50 bg-accent/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-widest text-accent">
+        DEMO · NO KEYS
+      </span>
+    );
+  }
+  return (
     <span className="rounded border border-hair-strong px-1.5 py-0.5 text-[10px] font-semibold tracking-widest text-muted">
       PAPER
     </span>

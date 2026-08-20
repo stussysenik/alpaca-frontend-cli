@@ -80,7 +80,7 @@ export interface Snapshot {
   account: Account;
   positions: Position[];
   orders: Order[]; // open/working orders only
-  env: "paper" | "live";
+  env: "paper" | "live" | "demo";
   asOf: string; // ISO — drives the staleness indicator
 }
 

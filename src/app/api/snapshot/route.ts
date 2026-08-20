@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { alpacaEnv, getAlpaca, mapAccount, mapOrder, mapPosition } from "@/lib/alpaca";
+import { demoSnapshot, isDemoMode } from "@/lib/mock";
 import type { Snapshot } from "@/lib/types";
 
 // Alpaca SDK uses Node APIs; never cache — every poll must hit live state.
@@ -8,6 +9,8 @@ export const dynamic = "force-dynamic";
 
 /** One round-trip returns the entire desk: account + positions + working orders. */
 export async function GET() {
+  if (isDemoMode) return NextResponse.json(demoSnapshot());
+
   try {
     const alpaca = getAlpaca();
     const [account, positions, orders] = await Promise.all([

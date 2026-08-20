@@ -49,27 +49,27 @@ export function PriceChart({
     const chart = createChart(el, {
       layout: {
         background: { type: ColorType.Solid, color: "transparent" },
-        textColor: "#8c8c94",
+        textColor: "#60606a",
         fontFamily: "var(--font-geist-mono)",
         attributionLogo: false,
       },
       // Tufte: drop the gridlines to near-invisible. The data is the ink.
       grid: {
-        vertLines: { color: "rgba(255,255,255,0.03)" },
-        horzLines: { color: "rgba(255,255,255,0.03)" },
+        vertLines: { color: "rgba(0,0,0,0.04)" },
+        horzLines: { color: "rgba(0,0,0,0.04)" },
       },
-      rightPriceScale: { borderColor: "#232327" },
-      timeScale: { borderColor: "#232327", timeVisible: true, secondsVisible: false },
+      rightPriceScale: { borderColor: "#d0d0da" },
+      timeScale: { borderColor: "#d0d0da", timeVisible: true, secondsVisible: false },
       crosshair: { mode: 0 },
       autoSize: true,
     });
     const series = chart.addSeries(CandlestickSeries, {
-      upColor: "#4cae7a",
-      downColor: "#d96a6a",
-      borderUpColor: "#4cae7a",
-      borderDownColor: "#d96a6a",
-      wickUpColor: "#4cae7a",
-      wickDownColor: "#d96a6a",
+      upColor: "#1a7042",
+      downColor: "#c21a0a",
+      borderUpColor: "#1a7042",
+      borderDownColor: "#c21a0a",
+      wickUpColor: "#1a7042",
+      wickDownColor: "#c21a0a",
     });
 
     chartRef.current = chart;

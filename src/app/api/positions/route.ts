@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAlpaca } from "@/lib/alpaca";
+import { isDemoMode } from "@/lib/mock";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,6 +11,7 @@ export async function DELETE(req: NextRequest) {
   if (!symbol || !/^[A-Z.]{1,8}$/.test(symbol)) {
     return NextResponse.json({ error: "Invalid or missing symbol" }, { status: 400 });
   }
+  if (isDemoMode) return NextResponse.json({ ok: true });
   try {
     const alpaca = getAlpaca();
     await alpaca.closePosition(symbol);

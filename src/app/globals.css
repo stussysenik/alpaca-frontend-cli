@@ -1,28 +1,29 @@
 @import "tailwindcss";
 
 /*
-  Tufte-oriented design tokens.
-  Principles applied:
-   - Maximize data-ink: hairline borders, no chartjunk, no heavy fills.
-   - Color carries meaning only: green/red are reserved strictly for P&L direction.
-     Everything structural is neutral grey. Interactive affordance is one cool accent.
-   - Tabular, monospaced numerals so columns of figures align to the digit.
+  Light-mode design tokens. Mathematical precision over decoration.
+  Principles:
+   - White panel on off-white desk: cards read as data surfaces, not containers.
+   - Color carries meaning only: green/red for P&L direction, one blue for interaction.
+     Every structural element is neutral. The numbers are the design.
+   - Tabular, monospaced numerals — columns of figures must align to the digit.
+   - Hairline borders define the grid. No drop-shadows; depth comes from tone.
 */
 @theme {
-  --color-bg: #0a0a0b;        /* app background — near-black, low luminance */
-  --color-panel: #121214;     /* raised surface */
-  --color-panel-2: #17171a;   /* nested surface / table header */
-  --color-ink: #e8e8ea;       /* primary text */
-  --color-muted: #8c8c94;     /* secondary text / labels */
-  --color-dim: #56565e;       /* tertiary / axis / disabled */
-  --color-hair: #232327;      /* hairline borders */
-  --color-hair-strong: #303036;
+  --color-bg: #ebebef;        /* app surface — light neutral, the "desk" */
+  --color-panel: #ffffff;     /* raised card — pure white */
+  --color-panel-2: #f4f4f7;   /* nested surface / table header */
+  --color-ink: #111118;       /* primary text — deep near-black with blue undertone */
+  --color-muted: #60606a;     /* secondary text / labels */
+  --color-dim: #9898a6;       /* tertiary / axis / disabled */
+  --color-hair: #d0d0da;      /* hairline borders */
+  --color-hair-strong: #b8b8c6;
 
-  --color-pos: #4cae7a;       /* gains — muted green, not neon */
-  --color-neg: #d96a6a;       /* losses — muted red */
-  --color-accent: #6ea8d8;    /* the single interactive color */
-  --color-buy: #4cae7a;
-  --color-sell: #d96a6a;
+  --color-pos: #1a7042;       /* gains — forest green, readable on white */
+  --color-neg: #c21a0a;       /* losses — deep crimson, readable on white */
+  --color-accent: #1553a4;    /* the single interactive color — steel blue */
+  --color-buy: #1a7042;
+  --color-sell: #c21a0a;
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -62,7 +63,7 @@ body {
 }
 ::-webkit-scrollbar-thumb {
   background: var(--color-hair-strong);
-  border-radius: 4px;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;

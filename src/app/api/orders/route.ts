@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAlpaca, mapOrder } from "@/lib/alpaca";
+import { demoOrderResponse, isDemoMode } from "@/lib/mock";
 import type { NewOrder } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -56,6 +57,8 @@ export async function POST(req: NextRequest) {
   if (!v.ok) return NextResponse.json({ error: v.error }, { status: 422 });
   const o = v.order;
 
+  if (isDemoMode) return NextResponse.json(demoOrderResponse(o), { status: 201 });
+
   try {
     const alpaca = getAlpaca();
     const created = await alpaca.createOrder({
@@ -78,6 +81,7 @@ export async function POST(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   const id = req.nextUrl.searchParams.get("id");
   if (!id) return NextResponse.json({ error: "Missing order id" }, { status: 400 });
+  if (isDemoMode) return NextResponse.json({ ok: true });
   try {
     const alpaca = getAlpaca();
     await alpaca.cancelOrder(id);

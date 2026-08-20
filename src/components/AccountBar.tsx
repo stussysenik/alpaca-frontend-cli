@@ -17,7 +17,7 @@ export function AccountBar({
   connection,
 }: {
   account: Account;
-  env: "paper" | "live";
+  env: "paper" | "live" | "demo";
   asOf: string;
   nowMs: number;
   connection: "live" | "stale" | "down";
